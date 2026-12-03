@@ -2,8 +2,8 @@
 
 ## Evidencias de ejecución
 
-**Run fallo:** https://github.com/JMRS92/cicd_nodejs_api/actions/runs/44518047889
-**Run exitoso:** https://github.com/JMRS92/cicd_nodejs_api/actions/runs/44519411793
+**Run fallo:** https://github.com
+**Run exitoso:** https://github.com
 
 ## Explicación
 
@@ -17,7 +17,7 @@ Cuando un comando devuelve un código de error, GitHub Actions interpreta inmedi
 
 ## Enlace del workflows CI.yml
 
-https://github.com/JMRS92/cicd_nodejs_api/actions/workflows/ci.yml
+https://github.com
 
 ### 1. ¿Por qué `npm ci` usa el lockfile?
 
@@ -121,13 +121,16 @@ PS C:\Users\A8Alumno11\Documents\ArqNube\ci\cicd_nodejs_api> npm run coverage
 
 ## 3. Evidencias y enlaces
 
-- **Descarga del artefacto de cobertura:** https://github.com/JMRS92/cicd_nodejs_api/blob/main/coverage-report/tmp
-- **Registro del error en consulta SQL (GitHub Actions):** https://github.com/JMRS92/cicd_nodejs_api/actions/runs/46006054458/job/140529587551#step:5:85
+- **Descarga del artefacto de cobertura:** https://github.com
+- **Registro del error en consulta SQL (GitHub Actions):** https://github.com
+
+---
 
 # Resolución Reto 5 · Documentación automática en GitHub Pages
 
 ## Parte 1. Probarlo en local
 
+```powershell
 PS C:\Users\A8Alumno11\Documents\ArqNube\ci\cicd_nodejs_api> npm run openapi:lint
 
 > tasks-api-cicd@1.0.0 openapi:lint
@@ -221,7 +224,7 @@ PS C:\Users\A8Alumno11\Documents\ArqNube\ci\cicd_nodejs_api> npm run docs:build
     ║                                                       ║
     ║  A new version of Redocly CLI (2.86.0) is available.  ║
     ║  Update now: `npm i -g @redocly/cli@latest`.          ║
-    ║  Changelog: https://redocly.com/docs/cli/changelog/   ║
+    ║  Changelog: https://redocly.com   ║
     ║                                                       ║
     ╚═══════════════════════════════════════════════════════╝
 
@@ -229,11 +232,20 @@ Found undefined and using theme.openapi options
 Prerendering docs
 
 🎉 bundled successfully in: dist/docs/index.html (54 KiB) [⏱ 2ms].
+```
 
 ## Parte 2. Activar GitHub Page
-hecho
+
+Hecho
+
 ## Parte 3. Crear Workflow
-hecho
+
+Hecho
+
 ## Parte 4. Publicar
-hecho
+
+Hecho https://jmrs92.github.io/cicd_nodejs_api/api/
+
 ## Parte 5. Provocar un fallo
+
+Hecho.
