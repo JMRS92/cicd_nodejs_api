@@ -236,11 +236,11 @@ Prerendering docs
 
 ## Parte 2. Activar GitHub Page
 
-Hecho
+hecho
 
 ## Parte 3. Crear Workflow
 
-Hecho
+hecho
 
 ## Parte 4. Publicar
 
