@@ -2,47 +2,46 @@
 
 ## Evidencias de ejecución
 
-**Run fallo:** https://github.com
-**Run exitoso:** https://github.com
+- **Run fallo:** https://github.com/JMRS92/cicd_nodejs_api/actions/runs/44518047889
+- **Run exitoso:** https://github.com/JMRS92/cicd_nodejs_api/actions/runs/44519411793
 
 ## Explicación
 
-En sistemas operativos **Linux/Unix** y entornos de **CI/CD**, un código de salida distinto de cero (`exit 1`) indica que el proceso ha terminado de forma anormal debido a un error genérico, a diferencia del código `0`, que representa una ejecución exitosa.
-
-Cuando un comando devuelve un código de error, GitHub Actions interpreta inmediatamente que el paso ha fallado, marca el job en rojo e interrumpe de forma automática la ejecución de los pasos posteriores (_fail-fast_).
+- En sistemas operativos Linux/Unix y entornos de CI/CD, un código de salida distinto de cero (`exit 1`) indica que el proceso ha terminado de forma anormal debido a un error genérico, a diferencia del código `0`, que representa una ejecución exitosa.
+- Cuando un comando devuelve un código de error, GitHub Actions interpreta inmediatamente que el paso ha fallado, marca el job en rojo e interrumpe de forma automática la ejecución de los pasos posteriores (_fail-fast_).
 
 ---
 
 # Resolución Reto 2 · Mi primera integración continua (CI)
 
-## Enlace del workflows CI.yml
+## Enlace del workflow `ci.yml`
 
-https://github.com
+- https://github.com/JMRS92/cicd_nodejs_api/actions/workflows/ci.yml
 
 ### 1. ¿Por qué `npm ci` usa el lockfile?
 
-Garantiza una instalación **determinista y exacta**: instala estrictamente las versiones y hashes bloqueados en `package-lock.json`, asegurando que el entorno de CI sea 100% idéntico al local y evitando que se instalen versiones imprevistas.
+- Garantiza una instalación determinista y exacta: instala estrictamente las versiones y hashes bloqueados en `package-lock.json`, asegurando que el entorno de CI sea 100 % idéntico al local y evitando que se instalen versiones imprevistas.
 
 ### 2. ¿Por qué no debemos eliminar un test para conseguir un check verde?
 
-Porque **enmascara el error en lugar de resolverlo**. Eliminar una prueba permite que código defectuoso pase a producción y destruye la red de seguridad contra futuros fallos (regresiones). Si falla, se corrige el código, no se borra el test.
+- Porque enmascara el error en lugar de resolverlo. Eliminar una prueba permite que código defectuoso pase a producción y destruye la red de seguridad contra futuros fallos (regresiones). Si falla, se corrige el código, no se borra el test.
 
 ### 3. ¿Qué pasa con los pasos siguientes si `lint` falla?
 
-**Se cancelan automáticamente (_skipped_) y no se ejecutan**. Por defecto, ante un código de salida distinto de cero, GitHub Actions detiene de inmediato el job (_fail-fast_) para ahorrar tiempo y recursos de computación.
+- Se cancelan automáticamente (_skipped_) y no se ejecutan. Por defecto, ante un código de salida distinto de cero, GitHub Actions detiene de inmediato el job (_fail-fast_) para ahorrar tiempo y recursos de computación.
 
 ---
 
-# Resolución Reto 3 · Ramas y pull requests: protege main
+# Resolución Reto 3 · Ramas y pull requests: protege `main`
 
 ### 1. ¿En qué se diferencia un `push` en tu rama de fusionar a `main`?
 
-- **Push en tu rama:** Sube tus cambios a un entorno de trabajo **aislado** en el repositorio remoto. No altera la rama principal ni afecta al trabajo del resto del equipo.
+- **Push en tu rama:** Sube tus cambios a un entorno de trabajo aislado en el repositorio remoto. No altera la rama principal ni afecta al trabajo del resto del equipo.
 - **Fusionar a `main` (_merge_):** Integra el código en la rama troncal y definitiva del proyecto, incorporando los cambios a la versión oficial y estable que se despliega.
 
 ### 2. ¿Por qué es mejor evitar los cambios directos en producción?
 
-- **Ausencia de red de seguridad:** Evita la ejecución de los controles automáticos de calidad del CI (linters, pruebas unitarias y de integración).
+- **Ausencia de red de seguridad:** Evita la ejecución de los controles automáticos de calidad del CI (_linters_, pruebas unitarias y de integración).
 - **Riesgo de interrupción del servicio:** Un error de sintaxis o de lógica impacta de inmediato y de forma directa en los usuarios finales.
 - **Pérdida de revisión y trazabilidad:** Se prescinde de la revisión por pares (_code review_) y se complica el rastreo o la reversión ágil de versiones en caso de incidentes.
 
@@ -111,18 +110,21 @@ PS C:\Users\A8Alumno11\Documents\ArqNube\ci\cicd_nodejs_api> npm run coverage
 
 ### Resultados de cobertura (`c8`)
 
-| File              | % Stmts | % Branch |  % Funcs  | % Lines | Uncovered Line #s |
-| :---------------- | :-----: | :------: | :-------: | :-----: | :---------------: |
-| **All files**     | **100** |  **96**  | **88.23** | **100** |         —         |
-| `repositories.js` |   100   |  93.33   |   83.33   |   100   |       `50`        |
-| `taskService.js`  |   100   |   100    |    100    |   100   |         —         |
+| File              | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s |
+| :---------------- | :-----: | :------: | :-----: | :-----: | :---------------: |
+| All files         |   100   |    96    |  88.23  |   100   |         —         |
+| `repositories.js` |   100   |  93.33   |  83.33  |   100   |       `50`        |
+| `taskService.js`  |   100   |   100    |   100   |   100   |         —         |
 
-> **Nota:** La línea **50** de `repositories.js` aparece como rama/línea no cubierta en el informe.
+> **Nota:** La línea 50 de `repositories.js` aparece como rama/línea no cubierta en el informe.
 
 ## 3. Evidencias y enlaces
 
-- **Descarga del artefacto de cobertura:** https://github.com
-- **Registro del error en consulta SQL (GitHub Actions):** https://github.com
+- **Descarga del artefacto de cobertura:** https://github.com/JMRS92/cicd_nodejs_api/actions/runs/47065337818/artifacts/15698363069
+
+- **Registro del error en consulta SQL (GitHub Actions):** https://github.com/JMRS92/cicd_nodejs_api/actions/runs/46006054458/job/140529587551#step:5:85
+
+> **Nota:** Copiar los enlaces en un buscador si no funciona con solo darle ctrl + clic
 
 ---
 
@@ -224,7 +226,7 @@ PS C:\Users\A8Alumno11\Documents\ArqNube\ci\cicd_nodejs_api> npm run docs:build
     ║                                                       ║
     ║  A new version of Redocly CLI (2.86.0) is available.  ║
     ║  Update now: `npm i -g @redocly/cli@latest`.          ║
-    ║  Changelog: https://redocly.com   ║
+    ║  Changelog: [https://redocly.com]                     ║
     ║                                                       ║
     ╚═══════════════════════════════════════════════════════╝
 
@@ -234,18 +236,95 @@ Prerendering docs
 🎉 bundled successfully in: dist/docs/index.html (54 KiB) [⏱ 2ms].
 ```
 
-## Parte 2. Activar GitHub Page
+## Parte 2. Activar GitHub Pages
 
-hecho
+- **Estado:** Completado.
 
-## Parte 3. Crear Workflow
+## Parte 3. Crear workflow
 
-hecho
+- **Estado:** Completado.
 
 ## Parte 4. Publicar
 
-Hecho https://jmrs92.github.io/cicd_nodejs_api/api/
+- **Estado:** Completado.
+- **URL publicada:** https://jmrs92.github.io/cicd_nodejs_api/api/
 
 ## Parte 5. Provocar un fallo
 
-Hecho.
+- **Estado:** Completado.
+
+---
+
+# Resolución Reto 6 · Docker y pruebas de extremo a extremo
+
+## Parte 1. Leer el `Dockerfile`
+
+- **Estado:** Completado.
+
+## Parte 2. Probarlo en local
+
+### 1. Exportar el SHA del commit actual para que la imagen lo conozca
+
+```bash
+A8Alumno11@CBA8Alumno11 MINGW64 ~/Documents/ArqNube/ci/cicd_nodejs_api (main)
+$ export GIT_SHA=$(git rev-parse HEAD)
+
+A8Alumno11@CBA8Alumno11 MINGW64 ~/Documents/ArqNube/ci/cicd_nodejs_api (main)
+$ echo $GIT_SHA
+492c25cb59462256c128ed410cf5a61b080361b6
+```
+
+### 2. Levantar el sistema
+
+```bash
+A8Alumno11@CBA8Alumno11 MINGW64 ~/Documents/ArqNube/ci/cicd_nodejs_api (main)
+$ docker compose up -d --build
+[+] Building 11.9s (13/13) FINISHED
+```
+
+### 3. Comprobar que responde (`/health`)
+
+```bash
+A8Alumno11@CBA8Alumno11 MINGW64 ~/Documents/ArqNube/ci/cicd_nodejs_api (main)
+$ curl http://localhost:3000/health
+{"status":"ok"}
+```
+
+### 4. Comprobar la versión (`/version`)
+
+```bash
+A8Alumno11@CBA8Alumno11 MINGW64 ~/Documents/ArqNube/ci/cicd_nodejs_api (main)
+$ curl http://localhost:3000/version
+{"sha":"492c25cb59462256c128ed410cf5a61b080361b6"}
+```
+
+- **Resultado:** Sí, el hash devuelto coincide exactamente con el valor de `GIT_SHA`.
+
+### 5. Ejecutar los tests E2E
+
+```bash
+A8Alumno11@CBA8Alumno11 MINGW64 ~/Documents/ArqNube/ci/cicd_nodejs_api (main)
+$ npm run test:e2e
+
+> tasks-api-cicd@1.0.0 test:e2e
+> node --test test/e2e/*.test.js
+
+✔ health y versión (43.8817ms)
+✔ flujo de tareas (42.4728ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 149.4904
+```
+
+### 6. Limpiar (`docker compose down -v`)
+
+- **Estado:** No ejecutado intencionalmente para conservar los volúmenes del laboratorio (el parámetro `-v` elimina los volúmenes asociados y solo debe usarse cuando se desea purgar por completo los datos de prueba).
+
+---
+
+## Parte 3. Automatizarlo en CI
