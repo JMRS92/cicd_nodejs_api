@@ -41,7 +41,7 @@ jobs:
           cp dist/docs/index.html site/api/index.html
 
       - name: Subir site como artefacto de Pages
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
