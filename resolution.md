@@ -425,4 +425,5 @@ $ npm run test:e2e
 
 ## Parte 4. Análisis de código y revisión de permisos
 
-- Revisado **Settings → Security → Code scanning (CodeQL)**; sin alertas detectadas.
+- Activado **Settings → Security → Code scanning → CodeQL → Default setup**.
+- **Alerta detectada (`Missing rate limiting #1`, gravedad `High`, regla `js/missing-rate-limiting`):** en `src/app.js:45`, la ruta `GET /openapi.yaml` lee el fichero del disco con `res.sendFile(...)` sin límite de peticiones por segundo (_rate limiting_), lo que podría facilitar un ataque DoS.
