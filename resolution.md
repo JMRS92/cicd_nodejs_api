@@ -328,3 +328,101 @@ $ npm run test:e2e
 ---
 
 ## Parte 3. Automatizarlo en CI
+
+**Estado** Completado.
+---
+
+# Resolución Reto 7 · Publicar una imagen Docker versionada y generar un SBOM
+
+## Parte 1. Conceptos
+
+- **Caché:** `cache: npm` en `actions/setup-node@v4`, guarda las dependencias para acelerar `npm ci`.
+- **Artefacto:** `dist/sbom.cdx.json`, subido con `actions/upload-artifact@v4` para poder descargarlo desde Actions.
+- **Imagen:** `ghcr.io/jmrs92/cicd_nodejs_api:SHA`, construida con el `Dockerfile` y subida a GHCR.
+- **Release:** un tag como `v1.2.3` en GitHub alineado con `package.json`.
+
+## Parte 2. Crear el workflow `publish.yml`
+
+- Creado `.github/workflows/publish.yml` con los jobs `verify` y `publish` (`needs: verify`).
+
+## Parte 3. Comprobar la publicación
+
+- **Imagen:** `ghcr.io/jmrs92/cicd_nodejs_api`
+- **Etiqueta (SHA):** `9a27e2f6e324ff4dd25a7e337a65c5e25664101d`
+- **Digest:** `sha256:79dd19048f4128408b842f85fac53903e6d25d675b4ab82d1f0129191f604eb4`
+- **Diferencia:** el SHA indica qué commit generó la imagen y el digest identifica exactamente su contenido.
+
+## Parte 4. Generar el SBOM
+
+- Añadido el job `sbom` en `.github/workflows/publish.yml` (`npm run sbom` + `actions/upload-artifact@v4` con `dist/sbom.cdx.json`).
+- **Tres dependencias de `sbom.cdx.json`:**
+  - `cyclonedx-npm` (`4.2.1`)
+  - `c8` (`10.1.3`)
+  - `eslint` (`8.57.1`)
+
+---
+
+# Resolución Reto 8 · Despliegue en la nube con Render
+
+## Parte 1. Crear el servicio en Render
+
+- Servicio `cicd_nodejs_api` en Render conectado a `main`, entorno **Docker**, plan **Free**, Health Check Path `/health` y sin base de datos.
+
+## Parte 2. Desplegar solo si CI pasa
+
+- `Auto-Deploy` puesto en `After CI Checks Pass`.
+- Checks que aparecen en el commit en GitHub: `CI` (`quality`, `integration`, `e2e`), `Publicar imagen en GHCR` (`verify`, `publish`, `sbom`) y `Hola Actions`.
+
+## Parte 3. Comprobar la publicación
+
+- **URL:** `https://cicd-nodejs-api.onrender.com`
+- **Pruebas:**
+  ```powershell
+  curl.exe -s https://cicd-nodejs-api.onrender.com/health
+  # {"status":"ok"}
+
+  curl.exe -s https://cicd-nodejs-api.onrender.com/version
+  # {"sha":"local"}
+  ```
+- **Commit (`git rev-parse HEAD`):** `1dd5aae3d468c066e0eb732d27f5ecb303637c33`.
+- **¿Coinciden?** No, devuelve `"local"` porque el `Dockerfile` tiene `ARG GIT_SHA=local` y Render no le pasa `--build-arg GIT_SHA` al construir.
+
+## Parte 4. Comprobar que CI protege la publicación
+
+- En la rama `reto-8-fallo-ci` metí un test roto (`assert.equal(1, 2)`). Al fallar `CI` en el PR, Render no desplegó nada.
+- Al corregir el test y fusionar el PR #8 (`1894dc8`) en `main`, `CI` pasó en verde y Render lanzó el auto-deploy.
+
+## Parte 5. Provoca un fallo y recupérate
+
+- En la rama `reto-8-ensayo-cmd` (`b3d47b7`) cambié el `CMD` del `Dockerfile` a `src/servidor.js` en el servicio de ensayo `cicd-nodejs-api-ensayo`.
+- **Error en los logs de Render:**
+  ```text
+  Error: Cannot find module '/app/src/servidor.js'
+  code: 'MODULE_NOT_FOUND'
+  ==> Exited with status 1
+  ```
+- `/health` no responde porque el contenedor se cae nada más arrancar.
+- **Recuperación:** Rollback en Render sobre `cicd_nodejs_api` y comprobado que `https://cicd-nodejs-api.onrender.com/health` vuelve a responder `{"status":"ok"}`.
+
+---
+
+# Resolución Reto 9 · Seguridad y controles semanales
+
+## Parte 1. Crear el workflow de auditoría
+
+- Creado `.github/workflows/security.yml` (`Auditoria programada`) con `workflow_dispatch`, `schedule` los lunes a las `07:17` (`timezone: Europe/Madrid`), permisos `contents: read` y el job `audit` ejecutando `npm run audit:ci`.
+
+## Parte 2. Ejecutarlo ahora
+
+- Ejecutado manualmente desde Actions (`Auditoria programada #1`).
+- `npm audit` compara las dependencias de producción (`--omit=dev`, `--audit-level=high`) contra la base de datos de avisos de npm.
+- **Resultado:** `found 0 vulnerabilities`.
+
+## Parte 3. Automatizar las actualizaciones con Dependabot
+
+- Creado `.github/dependabot.yml` con comprobación semanal (`weekly`) para `npm` y `github-actions` en `/`.
+- Comprobado en **Insights → Dependency graph → Dependabot** que aparecen ambos ecosistemas.
+
+## Parte 4. Análisis de código y revisión de permisos
+
+- Revisado **Settings → Security → Code scanning (CodeQL)**; sin alertas detectadas.
